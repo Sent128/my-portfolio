@@ -22,6 +22,7 @@ import {
   siMysql,
   siNodedotjs,
   siOdoo,
+  siOllama,
   siPhp,
   siPostgresql,
   siPython,
@@ -37,14 +38,23 @@ import {
   type SimpleIcon,
 } from 'simple-icons';
 
-/** Brands that simple-icons no longer ships: shown as a small coloured monogram instead. */
-type Monogram = { text: string; color: string };
+import { MonitorSmartphone } from 'lucide-react';
+import awsUrl from '../assets/tech/aws.svg';
+import csharpUrl from '../assets/tech/csharp.svg';
+import jinaUrl from '../assets/tech/jina.svg';
+import openaiUrl from '../assets/tech/openai.svg';
+import sqlserverUrl from '../assets/tech/sqlserver.svg';
 
-const MONOGRAMS: Record<string, Monogram> = {
-  csharp: { text: 'C#', color: '#68217A' },
-  openaigpt: { text: 'AI', color: '#10A37F' },
-  sqlserver: { text: 'SQL', color: '#CC2927' },
-  awselasticbeanstalk: { text: 'AWS', color: '#E47911' },
+/**
+ * Brands simple-icons no longer ships, as multi-colour SVG files (see assets/tech/LICENSES.md).
+ * Rendered as <img> so their internal gradient ids can't clash when the same logo appears twice.
+ */
+const FILE_ICONS: Record<string, string> = {
+  csharp: csharpUrl,
+  openaigpt: openaiUrl,
+  sqlserver: sqlserverUrl,
+  awselasticbeanstalk: awsUrl,
+  jinareader: jinaUrl,
 };
 
 /** Lookup key: lower-case letters/digits only, so "Node.js (Express)" and "nodejsexpress" match. */
@@ -77,6 +87,7 @@ const ICONS: Record<string, SimpleIcon> = {
   javaspringboot: siSpringboot,
   line: siLine,
   lineoa: siLine,
+  ollama: siOllama,
   cloudflareworkers: siCloudflareworkers,
   supabase: siSupabase,
   googlettsstt: siGoogle,
@@ -96,7 +107,7 @@ const ICONS: Record<string, SimpleIcon> = {
   styledcomponents: siStyledcomponents,
 };
 
-/** Brand logo for a tech name, a monogram when the logo isn't available, or nothing for generic terms. */
+/** Brand logo for a tech name; generic concepts get a neutral icon. */
 export const TechIcon: React.FC<{ name: string; size?: number }> = ({ name, size = 14 }) => {
   const k = key(name);
   const icon = ICONS[k];
@@ -107,13 +118,12 @@ export const TechIcon: React.FC<{ name: string; size?: number }> = ({ name, size
       </svg>
     );
   }
-  const mono = MONOGRAMS[k];
-  if (mono) {
-    return (
-      <span className="tech-mono" style={{ background: mono.color }} aria-hidden>
-        {mono.text}
-      </span>
-    );
+  const file = FILE_ICONS[k];
+  if (file) {
+    return <img className="tech-icon" src={file} width={size} height={size} alt="" aria-hidden />;
+  }
+  if (k === 'crossplatform') {
+    return <MonitorSmartphone className="tech-icon" size={size} color="#1b3350" aria-hidden />;
   }
   return null;
 };

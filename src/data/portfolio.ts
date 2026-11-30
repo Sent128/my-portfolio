@@ -86,9 +86,10 @@ export const capabilities: { icon: CapabilityIcon; title: string; description: s
   {
     icon: 'ai',
     title: 'AI Chatbots & Automation',
-    description: 'GPT-powered LINE OA chatbots, speaking practice with TTS/STT, and Python bots that turn crawled data into BI reports.',
+    description:
+      'GPT-powered LINE OA chatbots, from Q&A over saved links with source citations to speaking practice with TTS/STT, plus Python bots that turn crawled data into BI reports.',
     main: ['OpenAI GPT', 'LINE OA', 'Python'],
-    other: ['Cloudflare Workers', 'Supabase', 'Google TTS / STT', 'Google Apps Script'],
+    other: ['Cloudflare Workers', 'Supabase', 'Ollama', 'Jina Reader', 'Google TTS / STT', 'Google Apps Script'],
   },
   {
     icon: 'mobile',
@@ -249,6 +250,7 @@ export const freelance: Experience = {
   location: '',
   highlights: [
     "**Getmore Being Co., Ltd.**: GPT-powered AI chatbot on LINE OA (Google Apps Script) answering the sales team's training questions; used by 30-50 users.",
+    '**Raindrop Reader** (personal project): LINE OA bot that syncs Raindrop.io bookmarks, pulls content from web pages, X posts (Jina Reader) and videos (local Ollama) into Supabase Postgres, then summarizes and answers questions across 138 links with source citations. Stack: Cloudflare Workers, OpenAI GPT.',
     '**English Buddy** (personal project, in development): AI English tutor on LINE OA with vocab & grammar Q&A cards, Google TTS/STT speaking practice and bookmarks. Stack: Cloudflare Workers, Supabase Postgres, OpenAI GPT.',
     '**CCIB Admin**: bank account suspect management system for the Cyber Crime Investigation Bureau.',
     '**National Telecom (NT)**: content management system (CMS).',
@@ -334,6 +336,17 @@ export const projects: Project[] = [
     images: folder('englishbuddy'),
     portrait: true,
     coverPosition: 'center 22%',
+  },
+  {
+    id: 'raindrop-reader',
+    title: 'Raindrop Reader',
+    type: 'ai',
+    company: 'freelance',
+    category: 'AI LINE Chatbot · Personal Project',
+    description:
+      'LINE OA bot that syncs Raindrop.io bookmarks, pulls content from web pages, X posts (Jina Reader) and videos (local Ollama) into Supabase Postgres, then summarizes and answers questions across 138 links with source citations. Built on Cloudflare Workers and OpenAI GPT.',
+    images: folder('raindrop'),
+    portrait: true,
   },
   {
     id: 'getmore-chatbot',

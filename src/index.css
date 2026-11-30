@@ -477,22 +477,6 @@ img {
   height: 16px;
 }
 
-/* Fallback for brands without a published logo (C#, OpenAI, SQL Server, AWS). */
-.tech-mono {
-  flex: none;
-  display: inline-grid;
-  place-items: center;
-  min-width: 16px;
-  height: 16px;
-  padding: 0 3px;
-  border-radius: 4px;
-  color: var(--white);
-  font-size: 0.55rem;
-  font-weight: 800;
-  letter-spacing: 0;
-  line-height: 1;
-}
-
 /* ---------- Social icons ---------- */
 .socials {
   list-style: none;
